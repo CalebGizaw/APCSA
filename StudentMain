@@ -1,0 +1,149 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ */
+
+package com.mycompany.studentmain;
+
+/**
+ *
+ * @author CGizaw2026
+ */
+import java.util.Scanner;
+
+public class StudentMain {
+    public static void main(String args[]){
+        Scanner sc = new Scanner(System.in);
+        
+        //Example student creation
+        Student st1 = new Student("Bob", "Smith");
+        
+        //Set test scores
+        st1.setTestScore(0, 85); // Course 1
+        st1.setTestScore(1, 90); // Course 2
+        st1.setTestScore(2, 78); // Course 3
+        
+        //Print student info
+        System.out.println(st1);
+        
+        //Add another student with scanner
+        System.out.println("\nAdd a new student:");
+        System.out.print("First name: ");
+        String first = sc.nextLine();
+        System.out.print("Last name: ");
+        String last = sc.nextLine();
+        
+        Student st2 = new Student(first, last);
+        for(int i=0; i<3; i++){
+            System.out.print("Enter score for " + st2.getCourseName(i) + ": ");
+            int score = sc.nextInt();
+            st2.setTestScore(i, score);
+        }
+        
+        System.out.println("\nNew student details:");
+        System.out.println(st2);
+    }
+}
+
+class Student {
+    private String firstName, lastName;
+    private Course[] courses = new Course[3];
+
+    //Default constructor
+    public Student() {
+        this.firstName = "";
+        this.lastName = "";
+        for(int i=0; i<3; i++){
+            courses[i] = new Course("Course" + (i+1));
+        }
+    }
+
+    //Constructor with names
+    public Student(String first, String last) {
+        this.firstName = first;
+        this.lastName = last;
+        for(int i=0; i<3; i++){
+            courses[i] = new Course("Course" + (i+1));
+        }
+    }
+
+    //Constructor with names and courses
+    public Student(String first, String last, Course c1, Course c2, Course c3) {
+        this.firstName = first;
+        this.lastName = last;
+        courses[0] = c1;
+        courses[1] = c2;
+        courses[2] = c3;
+    }
+
+    //Set test score for a specific course (0-2)
+    public void setTestScore(int courseIndex, int score){
+        if(courseIndex >=0 && courseIndex < 3){
+            courses[courseIndex].setScore(score);
+        }
+    }
+
+    //Get test score for a specific course
+    public int getTestScore(int courseIndex){
+        if(courseIndex >=0 && courseIndex < 3){
+            return courses[courseIndex].getScore();
+        }
+        return -1;
+    }
+
+    //Get course name
+    public String getCourseName(int courseIndex){
+        if(courseIndex >=0 && courseIndex < 3){
+            return courses[courseIndex].getName();
+        }
+        return "";
+    }
+
+    //Compute average score
+    public double getAverage(){
+        int total = 0;
+        for(Course c : courses){
+            total += c.getScore();
+        }
+        return total / 3.0;
+    }
+
+    //Display student details
+    public String toString(){
+        StringBuilder sb = new StringBuilder();
+        sb.append(firstName).append(" ").append(lastName).append("\n");
+        for(Course c : courses){
+            sb.append(c.getName()).append(": ").append(c.getScore()).append("\n");
+        }
+        sb.append("Average: ").append(getAverage());
+        return sb.toString();
+    }
+}
+
+class Course {
+    private String name;
+    private int score;
+
+    //Default constructor
+    public Course(){
+        this.name = "Course";
+        this.score = 0;
+    }
+
+    //Constructor with name
+    public Course(String name){
+        this.name = name;
+        this.score = 0;
+    }
+
+    public void setScore(int score){
+        this.score = score;
+    }
+
+    public int getScore(){
+        return score;
+    }
+
+    public String getName(){
+        return name;
+    }
+}
